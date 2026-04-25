@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<section style="text-align: center; padding: 6rem 2rem;">
+    <h1 style="font-size: 4rem; margin-bottom: 1rem; background: linear-gradient(to right, #38bdf8, #a78bfa); -webkit-background-clip: text; background-clip: text; color: transparent;">
+        Track. Reduce. Offset.
+    </h1>
+    <p style="font-size: 1.25rem; max-width: 700px; margin: 0 auto 2rem; color: #94a3b8;">
+        Your personal carbon intelligence platform. Understand your climate impact and take meaningful action.
+    </p>
+    <a href="{{ url_for('register') }}" class="btn btn-primary" style="font-size: 1.2rem;">Start Your Journey →</a>
+    <div style="margin-top: 4rem; display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;">
+        <div class="glass-card" style="width: 250px;">
+            <h3>📊 Real‑time Tracking</h3>
+            <p>Log daily activities and see instant CO₂ calculations.</p>
+        </div>
+        <div class="glass-card" style="width: 250px;">
+            <h3>🧠 AI Insights</h3>
+            <p>Personalized recommendations to reduce your footprint.</p>
+        </div>
+        <div class="glass-card" style="width: 250px;">
+            <h3>🌱 Verified Offsets</h3>
+            <p>Support certified projects that remove carbon.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

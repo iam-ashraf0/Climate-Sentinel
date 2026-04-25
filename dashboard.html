@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block head %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>
+{% endblock %}
+{% block content %}
+<div class="dashboard-grid">
+    <!-- Total Footprint Card -->
+    <div class="glass-card">
+        <span class="badge">Last 30 Days</span>
+        <div class="metric-value">{{ total_kg }} kg</div>
+        <p>Total CO₂ Equivalent</p>
+        <small>🌲 That's like {{ (total_kg / 21)|round(1) }} trees needed per year to offset</small>
+    </div>
+
+    <!-- Breakdown Card -->
+    <div class="glass-card">
+        <h3>📋 Breakdown</h3>
+        {% for cat, val in breakdown.items() %}
+            <div style="display: flex; justify-content: space-between; margin: 0.8rem 0;">
+                <span>{{ cat|capitalize }}</span>
+                <span><strong>{{ val|round(1) }} kg</strong></span>
+            </div>
+        {% else %}
+            <p>No activities logged yet. Start tracking!</p>
+        {% endfor %}
+    </div>
+
+    <!-- Recommendation Card -->
+    <div class="glass-card">
+        <h3>💡 Smart Suggestion</h3>
+        <p style="font-size: 1.2rem; margin: 1rem 0;">{{ recommendation }}</p>
+        <a href="{{ url_for('add_activity') }}" class="btn btn-primary">Log New Activity</a>
+    </div>
+
+    <!-- Offset Card -->
+    <div class="glass-card">
+        <h3>🌱 Offset Your Impact</h3>
+        <p>Estimated cost to offset 30‑day footprint:</p>
+        <div class="metric-value">${{ offset_cost }}</div>
+        <select id="projectSelect" class="form-control" style="margin: 1rem 0;">
+            <option>Select a verified project</option>
+        </select>
+        <button class="btn btn-outline" style="width:100%;">Offset Now (Demo)</button>
+    </div>
+</div>
+
+<!-- Chart Container -->
+<div class="glass-card" style="margin: 1.5rem 3rem; height: 400px;">
+    <canvas id="emissionsChart"></canvas>
+</div>
+{% endblock %}
